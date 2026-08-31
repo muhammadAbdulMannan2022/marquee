@@ -1,191 +1,178 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Marquee Slider</title>
-    <style>
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 
-      body {
-        background-color: #ffffff;
-        min-height: 100vh;
-        position: relative;
-        font-family:
-          system-ui,
-          -apple-system,
-          sans-serif;
-      }
+  .marquee-wrapper {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 100%;
+    max-width: 100%;
+    padding: 0.75rem 0;
+  }
 
-      .marquee-wrapper {
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 100%;
-        max-width: 100%;
-        padding: 0.75rem 0;
-      }
+  .marquee-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
 
-      .marquee-container {
-        width: 100%;
-        height: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        position: relative;
-      }
+  .marquee-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
 
-      .marquee-content {
-        position: relative;
-        width: 100%;
-        height: 100%;
-        overflow: hidden;
-      }
+  .marquee-label {
+    align-items: center;
+    color: #64748b;
+    display: flex;
+    font-size: 0.7rem;
+    font-weight: 700;
+    gap: 0.75rem;
+    justify-content: center;
+    letter-spacing: 0;
+    line-height: 1;
+    margin: 0 auto 0.6rem;
+    text-transform: uppercase;
+    width: min(16rem, 80%);
+  }
 
-      .marquee-label {
-        align-items: center;
-        color: #64748b;
-        display: flex;
-        font-size: 0.7rem;
-        font-weight: 700;
-        gap: 0.75rem;
-        justify-content: center;
-        letter-spacing: 0;
-        line-height: 1;
-        margin: 0 auto 0.6rem;
-        text-transform: uppercase;
-        width: min(16rem, 80%);
-      }
+  .marquee-label::before,
+  .marquee-label::after {
+    background: #cbd5e1;
+    content: "";
+    flex: 1;
+    height: 1px;
+  }
 
-      .marquee-label::before,
-      .marquee-label::after {
-        background: #cbd5e1;
-        content: "";
-        flex: 1;
-        height: 1px;
-      }
+  /* Left & Right Gradient Fade Overlays */
+  .fade-overlay {
+    position: absolute;
+    top: 0;
+    height: 3rem;
+    z-index: 999;
+    pointer-events: none;
+  }
 
-      /* Left & Right Gradient Fade Overlays */
-      .fade-overlay {
-        position: absolute;
-        top: 0;
-        height: 3rem;
-        z-index: 999;
-        pointer-events: none;
-      }
+  .fade-overlay.left {
+    left: 0;
+    width: 2.5rem;
+    background: linear-gradient(to right, #ffffff, transparent);
+  }
 
-      .fade-overlay.left {
-        left: 0;
-        width: 2.5rem;
-        background: linear-gradient(to right, #ffffff, transparent);
-      }
+  .fade-overlay.right {
+    right: 0;
+    width: 2.5rem;
+    background: linear-gradient(to left, #ffffff, transparent);
+  }
 
-      .fade-overlay.right {
-        right: 0;
-        width: 2.5rem;
-        background: linear-gradient(to left, #ffffff, transparent);
-      }
+  @media (min-width: 768px) {
+    .fade-overlay {
+      width: 9rem;
+    }
+  }
 
-      @media (min-width: 768px) {
-        .fade-overlay {
-          width: 9rem;
-        }
-      }
+  /* Continuous Infinite Scroll Track */
+  .marquee-track-outer {
+    display: flex;
+    width: 100%;
+    overflow: hidden;
+  }
 
-      /* Continuous Infinite Scroll Track */
-      .marquee-track-outer {
-        display: flex;
-        width: 100%;
-        overflow: hidden;
-      }
+  .marquee-track {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    /* Animation duration set dynamically via JS */
+    animation: marquee-scroll linear infinite;
+  }
 
-      .marquee-track {
-        display: flex;
-        align-items: center;
-        white-space: nowrap;
-        /* Animation duration set dynamically via JS */
-        animation: marquee-scroll linear infinite;
-      }
+  .marquee-logo {
+    height: 3rem;
+    margin: 0 2rem;
+    object-fit: contain;
+  }
 
-      .marquee-logo {
-        height: 3rem;
-        margin: 0 2rem;
-        object-fit: contain;
-      }
+  @keyframes marquee-scroll {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+</style>
 
-      @keyframes marquee-scroll {
-        0% {
-          transform: translateX(0%);
-        }
-        100% {
-          transform: translateX(-50%);
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <div class="marquee-wrapper">
-      <div class="marquee-container">
-        <!-- Marquee Body -->
-        <div class="marquee-content">
-          <div class="marquee-label">As Seen On</div>
-          <div class="fade-overlay left"></div>
+<!-- ============================================
+     HTML CONTENT - Paste this in Raw HTML Element
+     ============================================ -->
+<div class="marquee-wrapper">
+  <div class="marquee-container">
+    <!-- Marquee Body -->
+    <div class="marquee-content">
+      <div class="marquee-label">As Seen On</div>
+      <div class="fade-overlay left"></div>
 
-          <div class="marquee-track-outer">
-            <div class="marquee-track" id="marquee-track">
-              <!-- Logos generated dynamically via JS -->
-            </div>
-          </div>
-
-          <div class="fade-overlay right"></div>
+      <div class="marquee-track-outer">
+        <div class="marquee-track" id="marquee-track">
+          <!-- Logos generated dynamically via JS -->
         </div>
       </div>
+
+      <div class="fade-overlay right"></div>
     </div>
+  </div>
+</div>
 
-    <script>
-      const localLogos = [
-        "./assets/1 - Business Insider.png",
-        "./assets/2 - American Press.png",
-        "./assets/3 - Pragmatic Mom.png",
-        "./assets/4 - Newsbreak.png",
-        "./assets/5 - PlayWay.png",
-        "./assets/6 -TaleOut.png",
-        "./assets/7 - The Next Discovery.png",
-        "./assets/8 - Buzzing Globe.png",
-        "./assets/9 - The Healthier Web.png",
-        "./assets/10 - NY Headline.png",
-      ];
+<!-- ============================================
+     FOOTER SECTION - Paste this in Footer Code
+     ============================================ -->
+<script>
+  const localLogos = [
+    "./assets/1 - Business Insider.png",
+    "./assets/2 - American Press.png",
+    "./assets/3 - Pragmatic Mom.png",
+    "./assets/4 - Newsbreak.png",
+    "./assets/5 - PlayWay.png",
+    "./assets/6 -TaleOut.png",
+    "./assets/7 - The Next Discovery.png",
+    "./assets/8 - Buzzing Globe.png",
+    "./assets/9 - The Healthier Web.png",
+    "./assets/10 - NY Headline.png",
+  ];
 
-      // Seconds per item. Increase to slow down, decrease to speed up.
-      const SECONDS_PER_LOGO = 4;
+  // Seconds per item. Increase to slow down, decrease to speed up.
+  const SECONDS_PER_LOGO = 4;
 
-      document.addEventListener("DOMContentLoaded", () => {
-        const track = document.getElementById("marquee-track");
+  document.addEventListener("DOMContentLoaded", () => {
+    const track = document.getElementById("marquee-track");
 
-        // Set animation duration proportional to the total number of items
-        const totalDuration = localLogos.length * SECONDS_PER_LOGO;
-        track.style.animationDuration = `${totalDuration}s`;
+    // Set animation duration proportional to the total number of items
+    const totalDuration = localLogos.length * SECONDS_PER_LOGO;
+    track.style.animationDuration = `${totalDuration}s`;
 
-        // Duplicate local logos list to allow a continuous seamless loop
-        const doubledLogos = [...localLogos, ...localLogos];
+    // Duplicate local logos list to allow a continuous seamless loop
+    const doubledLogos = [...localLogos, ...localLogos];
 
-        // Render images into the track
-        track.innerHTML = doubledLogos
-          .map(
-            (src, index) => `
-          <img 
-            src="${src}" 
-            alt="company-logo-${index}" 
-            class="marquee-logo"
-          />
-        `,
-          )
-          .join("");
-      });
-    </script>
-  </body>
-</html>
+    // Render images into the track
+    track.innerHTML = doubledLogos
+      .map(
+        (src, index) => `
+        <img 
+          src="${src}" 
+          alt="company-logo-${index}" 
+          class="marquee-logo"
+        />
+      `,
+      )
+      .join("");
+  });
+</script>
